@@ -1,4 +1,4 @@
-import { Project } from '@/app/models/project'
+import { Project, ProjectEffort } from '@/app/models/project'
 import { IconIds } from '@/app/models/icons'
 import { SkillId } from '@/app/models/skill'
 
@@ -51,6 +51,25 @@ export const projectKindLabel = {
   landing: 'Landingpage',
   scene: '3D-Szene',
 } as const
+
+export const projectEffort: Record<ProjectEffort, { level: number; label: string; hint: string }> =
+  {
+    small: {
+      level: 1,
+      label: 'Kompakt',
+      hint: 'Klar umrissene Aufgabe mit einer Ansicht und überschaubarer Logik.',
+    },
+    medium: {
+      level: 2,
+      label: 'Mittel',
+      hint: 'Mehrere Zustände, Interaktionen oder Animationen.',
+    },
+    large: {
+      level: 3,
+      label: 'Umfangreich',
+      hint: 'Viele Funktionen und Ansichten, eigene Datenverwaltung oder aufwendige Modellierung.',
+    },
+  }
 
 /** Shortest signed distance from `active` to `i` on a ring of `n` items (negative = before). */
 export const ringOffset = (i: number, active: number, n: number) => {

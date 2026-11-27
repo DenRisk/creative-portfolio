@@ -69,6 +69,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'javascript', 'separator', 'react'],
     techFilter: ['all', 'javascript', 'react'],
     kind: 'landing',
+    effort: 'medium',
   },
   {
     siteUrl: 'https://denrisk.github.io/fm-notes/',
@@ -88,6 +89,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'typescript', 'separator', 'react'],
     techFilter: ['all', 'typescript', 'react'],
     kind: 'app',
+    effort: 'large',
     featured: true,
   },
   {
@@ -107,6 +109,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'typescript', 'separator', 'angular'],
     techFilter: ['all', 'typescript', 'angular'],
     kind: 'app',
+    effort: 'medium',
     featured: true,
   },
   {
@@ -126,6 +129,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'sass', 'typescript', 'separator', 'react'],
     techFilter: ['all', 'typescript', 'react', 'scss'],
     kind: 'landing',
+    effort: 'small',
   },
   {
     siteUrl: 'https://denrisk.github.io/workit/',
@@ -141,6 +145,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'sass', 'typescript', 'separator', 'react'],
     techFilter: ['all', 'typescript', 'react', 'scss'],
     kind: 'landing',
+    effort: 'small',
   },
   {
     siteUrl: 'https://denrisk.github.io/fm-character-counter/',
@@ -159,6 +164,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'typescript', 'separator', 'angular'],
     techFilter: ['all', 'typescript', 'angular'],
     kind: 'app',
+    effort: 'medium',
     featured: true,
   },
   {
@@ -178,6 +184,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'typescript', 'separator', 'react', 'tailwind'],
     techFilter: ['all', 'typescript', 'react', 'tailwind'],
     kind: 'app',
+    effort: 'small',
   },
   {
     siteUrl: 'https://denrisk.github.io/fm-browser-extensions/',
@@ -197,6 +204,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'css', 'typescript', 'separator', 'angular', 'tailwind'],
     techFilter: ['all', 'typescript', 'angular', 'tailwind'],
     kind: 'app',
+    effort: 'small',
   },
   {
     siteUrl: 'https://denrisk.github.io/fm-finance-app/',
@@ -216,6 +224,7 @@ export const projects: Project[] = [
     techIcons: ['html', 'typescript', 'separator', 'react', 'nextjs', 'tailwind'],
     techFilter: ['all', 'typescript', 'react', 'tailwind'],
     kind: 'app',
+    effort: 'large',
     featured: true,
   },
   {
@@ -235,6 +244,7 @@ export const projects: Project[] = [
     techIcons: ['javascript', 'separator', 'react', 'threejs', 'blender'],
     techFilter: ['all', 'javascript', 'react'],
     kind: 'scene',
+    effort: 'large',
   },
 ]
 

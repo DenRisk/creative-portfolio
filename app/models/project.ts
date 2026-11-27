@@ -2,6 +2,9 @@ import { IconIds } from '@/app/models/icons'
 
 export type ProjectKind = 'app' | 'landing' | 'scene'
 
+/** Rough scope of the work, shown to visitors as a three-step scale. */
+export type ProjectEffort = 'small' | 'medium' | 'large'
+
 export type Project = {
   siteUrl: string
   codeUrl?: string
@@ -15,6 +18,7 @@ export type Project = {
   techFilter: ProjectFilterCodes[]
   /** Applications with state and logic get more room than landing pages. */
   kind: ProjectKind
+  effort: ProjectEffort
   featured?: boolean
 }
 

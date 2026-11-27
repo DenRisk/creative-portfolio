@@ -1,0 +1,49 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-plum) 12%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--color-plum-soft);
+  white-space: nowrap;
+}
+
+.value {
+  font-weight: 700;
+  color: var(--color-plum);
+}
+
+.bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.bar {
+  width: 4px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--color-plum) 18%, transparent);
+}
+
+.bar:nth-child(1) {
+  height: 6px;
+}
+
+.bar:nth-child(2) {
+  height: 9px;
+}
+
+.bar:nth-child(3) {
+  height: 12px;
+}
+
+.bar[data-on='true'] {
+  background: var(--color-magenta);
+}

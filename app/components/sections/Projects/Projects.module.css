@@ -279,6 +279,24 @@
     visibility 0s;
 }
 
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 28px;
+}
+
+/* Narrow phones: drop the decorative line so type and effort fit in one row. */
+@media (max-width: 479px) {
+  .meta {
+    gap: 12px;
+  }
+
+  .meta .kind::after {
+    display: none;
+  }
+}
+
 .kind {
   display: inline-flex;
   align-items: center;

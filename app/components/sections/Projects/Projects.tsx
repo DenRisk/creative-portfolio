@@ -9,6 +9,7 @@ import { Button, ButtonLink } from '@/app/components/ui/Button'
 import { Icon } from '@/app/components/ui/Icon'
 import Coverflow from './Coverflow'
 import ProjectDialog from './ProjectDialog'
+import EffortTag from './EffortTag'
 import styles from './Projects.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -149,7 +150,10 @@ export default function Projects() {
                   aria-hidden={!isActive}
                   inert={!isActive}
                 >
-                  <p className={styles.kind}>{projectKindLabel[p.kind]}</p>
+                  <div className={styles.meta}>
+                    <p className={styles.kind}>{projectKindLabel[p.kind]}</p>
+                    <EffortTag effort={p.effort} />
+                  </div>
                   <h3 className={styles.name}>{p.title}</h3>
                   <p className={styles.summary}>{p.summary}</p>
                   <ul className={styles.chips} aria-label="Technologien">
