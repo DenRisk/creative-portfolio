@@ -1,7 +1,10 @@
+import type { Metadata } from 'next'
+import LegalPage from '@/app/components/layout/LegalPage/LegalPage'
+
+export const metadata: Metadata = {
+  title: 'Datenschutz – Denis Risken',
+}
+
 export default function DataProtection() {
-    return (
-        <div>
-            <h1>Data Protection</h1>
-        </div>
-    );
+  return <LegalPage title="Datenschutz" />
 }

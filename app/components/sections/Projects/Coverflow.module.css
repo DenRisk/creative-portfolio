@@ -1,0 +1,158 @@
+/* The stage reserves the full height of the front exhibit; neighbours may reach out to the sides. */
+.stage {
+  --swap: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  /* Room above the exhibits, where the shape behind them shows. */
+  padding-block: clamp(22px, 5vh, 52px) 3%;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  border-radius: 20px;
+}
+
+.stage:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 6px;
+}
+
+.stage[data-dragging='true'] {
+  cursor: grabbing;
+}
+
+/* Static shapes behind the exhibits, as in the design. They reach a little past the right neighbour, never past the page. */
+.blobs {
+  position: absolute;
+  left: 0;
+  top: -6%;
+  width: 104%;
+  height: 112%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Size of the front exhibit: by width, and on short screens by height, so heading, preview and info fit together. */
+.space {
+  position: relative;
+  /* 54 % of the column keeps both neighbours inside it; the height term keeps everything on short screens. */
+  width: clamp(240px, min(54cqi, (100svh - 470px) * 1.6), 680px);
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+  perspective: 1500px;
+  perspective-origin: 50% 40%;
+}
+
+.exhibit {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: var(--o);
+  transform: translateX(calc(var(--x) + var(--drag, 0px))) translateZ(var(--z)) rotateY(var(--ry));
+  transition:
+    transform 580ms var(--swap),
+    opacity 380ms ease;
+}
+
+.exhibit[data-active='true'] {
+  cursor: inherit;
+}
+
+.exhibit[data-hidden='true'] {
+  pointer-events: none;
+}
+
+.stage[data-dragging='true'] .exhibit {
+  transition: none;
+}
+
+/* Before the section is seen: every exhibit waits in the centre, set back. */
+.stage[data-play='false'] .exhibit {
+  opacity: 0;
+  transform: translateZ(-260px);
+}
+
+/* The first reveal fans the exhibits out from the centre, nearest first. */
+.stage[data-entering='true'] .exhibit {
+  transition:
+    transform 760ms var(--swap) calc(var(--ad) * 90ms + 120ms),
+    opacity 500ms ease calc(var(--ad) * 90ms + 120ms);
+}
+
+/* A slim dark frame, the screenshot carries the exhibit. */
+.frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #241431;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 30px 50px -30px rgb(42 18 54 / 0.5);
+  transition: box-shadow 380ms ease;
+}
+
+.exhibit[data-active='false'] .frame {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    0 20px 36px -26px rgb(42 18 54 / 0.35);
+}
+
+.display {
+  position: absolute;
+  inset: 1.6%;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.shot {
+  object-fit: cover;
+  object-position: top;
+  pointer-events: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-aubergine);
+  opacity: var(--shade);
+  transition: opacity 380ms ease;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .space {
+    width: clamp(240px, 62vw, 520px);
+  }
+}
+
+@media (max-width: 767px) {
+  .space {
+    width: 70vw;
+    perspective: 1100px;
+  }
+
+  .frame {
+    border-radius: 10px;
+  }
+
+  .display {
+    border-radius: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibit,
+  .stage[data-entering='true'] .exhibit,
+  .shade,
+  .frame {
+    transition: none;
+  }
+
+  .stage[data-play='false'] .exhibit {
+    opacity: var(--o);
+    transform: translateX(var(--x)) translateZ(var(--z)) rotateY(var(--ry));
+  }
+}

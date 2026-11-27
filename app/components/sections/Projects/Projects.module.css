@@ -1,0 +1,456 @@
+.section {
+  position: relative;
+  overflow: clip;
+  background: var(--color-rose);
+  /* Scales with the viewport height, so heading, preview and info fit on one screen (checked at 1366x768). */
+  padding-block: clamp(48px, 8vh, 120px);
+}
+
+/* Static side (~30 %), divider, exhibition (~70 %). */
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(290px, 0.5fr) 1px minmax(0, 1fr);
+  /* Heading top left, preview top right: both columns start on the same line. */
+  align-items: start;
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.divider {
+  align-self: stretch;
+  background: rgb(30 18 38 / 0.1);
+}
+
+/* Entry, played once: the side column rises in, the info fades in. */
+.side > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 420ms ease,
+    transform 520ms var(--ease-out);
+}
+
+.side > :nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.side > :nth-child(3) {
+  transition-delay: 150ms;
+}
+
+.side > :nth-child(4) {
+  transition-delay: 220ms;
+}
+
+.section[data-in='true'] .side > * {
+  opacity: 1;
+  transform: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+}
+
+.eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-magenta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out) 150ms;
+}
+
+.section[data-in='true'] .eyebrow::after {
+  transform: none;
+}
+
+.title {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--section-title-size);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-plum);
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--color-magenta);
+}
+
+.intro {
+  max-width: 32ch;
+  margin-top: 18px;
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+  color: var(--color-plum-soft);
+}
+
+/* The controller: position and arrows as one unit. */
+.controller {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 360px;
+  margin-top: clamp(28px, 5vh, 52px);
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  font-size: clamp(26px, 2.2vw, 34px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-plum);
+}
+
+/* The current number slides vertically in the direction of the change. */
+.counterWindow {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.1em;
+}
+
+.counterCurrent {
+  display: block;
+  font-weight: 800;
+  color: var(--color-magenta);
+  animation: count-next 260ms var(--ease-out);
+}
+
+.counterCurrent[data-dir='-1'] {
+  animation-name: count-prev;
+}
+
+@keyframes count-next {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes count-prev {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.counterTotal {
+  white-space: pre;
+  font-weight: 500;
+}
+
+.progress {
+  display: block;
+  width: 180px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 3px;
+  background: rgb(91 74 99 / 0.18);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-magenta);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+  transition: transform 400ms var(--ease-out);
+}
+
+.section[data-in='false'] .progress span {
+  transform: scaleX(0);
+}
+
+.arrows {
+  display: flex;
+  gap: 12px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 130ms var(--ease-out);
+}
+
+.arrow:active {
+  transform: scale(0.95);
+}
+
+.arrow:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+.prev {
+  color: var(--color-plum);
+  box-shadow: inset 0 0 0 1.5px rgb(91 74 99 / 0.3);
+}
+
+.next {
+  background: var(--color-magenta);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgb(214 24 111 / 0.7);
+}
+
+.arrow svg {
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .prev:hover {
+    background: rgb(30 18 38 / 0.05);
+    box-shadow: inset 0 0 0 1.5px rgb(91 74 99 / 0.5);
+  }
+
+  .prev:hover svg {
+    transform: translateX(-2px);
+  }
+
+  .next:hover {
+    background: var(--color-magenta-strong);
+  }
+
+  .next:hover svg {
+    transform: translateX(2px);
+  }
+}
+
+/* The exhibition. Its width sizes the coverflow, so all three exhibits always fit inside the column. */
+.main {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+/* Info of the active project, directly under the preview. All nearby entries share one cell, so nothing jumps. */
+.infos {
+  display: grid;
+  margin-top: clamp(4px, 1.5vh, 16px);
+  opacity: 0;
+  transition: opacity 500ms ease 350ms;
+}
+
+.section[data-in='true'] .infos {
+  opacity: 1;
+}
+
+.info {
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(var(--from, 24px));
+  transition:
+    opacity 170ms ease,
+    transform 220ms var(--ease-out),
+    visibility 0s linear 220ms;
+}
+
+.info[data-state='before'] {
+  --from: -24px;
+}
+
+.info[data-state='active'] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease 70ms,
+    transform 320ms var(--ease-out) 70ms,
+    visibility 0s;
+}
+
+.kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+}
+
+.kind::after {
+  content: '';
+  width: 36px;
+  height: 1.5px;
+  background: var(--color-magenta);
+}
+
+/* Fixed line heights: a long name or summary never pushes the buttons. */
+.name {
+  height: 1.15em;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 2.7vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-plum);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary {
+  height: 3em;
+  max-width: 62ch;
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-plum-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  height: 36px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(30 18 38 / 0.18);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--color-plum);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* Tablet and phone: one column, the controller sits right above the preview. */
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .intro {
+    max-width: 52ch;
+  }
+
+  .controller {
+    max-width: none;
+    margin-top: 28px;
+  }
+
+  .main {
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .arrow {
+    width: 50px;
+    height: 50px;
+  }
+
+  .progress {
+    width: 150px;
+  }
+
+  /* Phones: two lines are always reserved for the name, two rows for the chips. */
+  .name {
+    height: 2.2em;
+    font-size: 25px;
+    line-height: 1.1;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .summary {
+    height: 4.5em;
+    -webkit-line-clamp: 3;
+  }
+
+  .chips {
+    flex-wrap: wrap;
+    height: 80px;
+    align-content: flex-start;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side > *,
+  .eyebrow::after,
+  .infos,
+  .progress span {
+    transition: none;
+  }
+
+  .section[data-in='false'] .side > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  .section[data-in='false'] .eyebrow::after,
+  .section[data-in='false'] .progress span {
+    transform: scaleX(var(--p, 1));
+  }
+
+  .infos {
+    opacity: 1;
+  }
+
+  .counterCurrent {
+    animation: none;
+  }
+
+  /* Info swaps with a short crossfade only. */
+  .info,
+  .info[data-state='active'] {
+    transform: none;
+    transition:
+      opacity 150ms ease,
+      visibility 0s linear 150ms;
+  }
+
+  .info[data-state='active'] {
+    transition: opacity 150ms ease;
+  }
+}

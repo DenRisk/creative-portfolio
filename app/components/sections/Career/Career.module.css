@@ -1,0 +1,540 @@
+.section {
+  --line: rgb(91 74 99 / 0.22);
+  position: relative;
+  background: var(--color-rose);
+  padding-block: clamp(72px, 9vw, 120px);
+}
+
+.snap {
+  display: none;
+}
+
+/* Pinned scrollytelling: the section holds still while the scroll walks through the stations (5 steps of 42svh in total). */
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .section {
+    padding-block: 0;
+  }
+
+  .track {
+    --step: 42svh;
+    position: relative;
+    height: calc(100svh - var(--header-h) + var(--steps) * var(--step));
+  }
+
+  .sticky {
+    position: sticky;
+    top: var(--header-h);
+    display: flex;
+    align-items: center;
+    height: calc(100svh - var(--header-h));
+  }
+
+  /* One snap point per station, offset by the 16px of the page's scroll padding. */
+  .snap {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: calc(var(--i) * var(--step) + 16px);
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
+  }
+}
+
+.inner {
+  width: 100%;
+}
+
+/* Heading and station counter */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+}
+
+.eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-magenta);
+}
+
+.title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--section-title-size);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-plum);
+}
+
+.title span {
+  color: var(--color-magenta);
+}
+
+.counter {
+  font-size: clamp(28px, 2.8vw, 42px);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--color-plum);
+  white-space: nowrap;
+}
+
+.counterCurrent {
+  display: inline-block;
+  color: var(--color-magenta);
+  animation: count-in 260ms var(--ease-out);
+}
+
+@keyframes count-in {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+
+/* Horizontal timeline: progress and navigation in one. */
+.timeline {
+  position: relative;
+  margin-top: clamp(28px, 5vh, 56px);
+}
+
+.rail {
+  position: absolute;
+  top: 21px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.railFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-magenta);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out);
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.step {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--color-plum-soft);
+}
+
+.step:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  /* Same colour as the section, so open stations hide the rail behind them. */
+  background: var(--color-rose);
+  box-shadow: inset 0 0 0 1.5px rgb(91 74 99 / 0.35);
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+/* Soft halo of the active station, scaled in once. */
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  background: rgb(214 24 111 / 0.13);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 260ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.check {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 200ms ease,
+    transform 240ms var(--ease-out);
+}
+
+.stepLabel {
+  font-weight: 600;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.2;
+  transition:
+    color 200ms ease,
+    transform 240ms var(--ease-out);
+}
+
+.stepYears {
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.step[data-state='done'] {
+  color: var(--color-plum);
+}
+
+.step[data-state='done'] .dot {
+  background: var(--color-aubergine);
+  box-shadow: none;
+}
+
+.step[data-state='done'] .check {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.step[data-state='done'] .stepLabel {
+  font-weight: 700;
+}
+
+.step[data-state='active'] {
+  color: var(--color-plum);
+}
+
+.step[data-state='active'] .dot {
+  background: var(--color-magenta);
+  box-shadow:
+    inset 0 0 0 3px var(--color-magenta),
+    inset 0 0 0 5px #fff;
+}
+
+.step[data-state='active'] .dot::after {
+  opacity: 1;
+  transform: none;
+}
+
+.step[data-state='active'] .stepLabel {
+  font-weight: 800;
+  transform: scale(1.08);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step[data-state='todo']:hover .dot {
+    box-shadow: inset 0 0 0 1.5px var(--color-magenta);
+  }
+
+  .step[data-state='todo']:hover {
+    color: var(--color-plum);
+  }
+}
+
+/* Active station: stack, divider, details. */
+.body {
+  display: grid;
+  grid-template-columns: minmax(200px, 0.75fr) 1px minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  margin-top: clamp(24px, 4vh, 48px);
+  touch-action: pan-y;
+}
+
+.divider {
+  align-self: stretch;
+  background: rgb(30 18 38 / 0.12);
+}
+
+.panels {
+  display: grid;
+}
+
+/* Every station lives in the same cell: the tallest one sets the height, so switching never moves the page. */
+.panel {
+  --from: 16px;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  visibility: hidden;
+  transition: visibility 0s linear 240ms;
+}
+
+.panel[data-state='before'] {
+  --from: -16px;
+}
+
+.panel > * {
+  opacity: 0;
+  transform: translateY(var(--from));
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.panel[data-state='active'] {
+  visibility: visible;
+  transition: none;
+}
+
+.panel[data-state='active'] > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms ease,
+    transform 320ms var(--ease-out);
+  transition-delay: calc(var(--i) * 40ms + 90ms);
+}
+
+.when {
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-plum-soft);
+}
+
+/* Duration as a dimension line, scaled against the longest station. */
+.duration {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+  color: var(--color-magenta);
+}
+
+.durationLine {
+  position: relative;
+  flex: none;
+  /* The longest station gets the full length; the label always keeps its room next to the line. */
+  width: calc(var(--w) * min(300px, 100% - 180px));
+  min-width: 14px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.durationLine::before,
+.durationLine::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.durationLine::before {
+  left: 0;
+}
+
+.durationLine::after {
+  right: 0;
+}
+
+.panel[data-state='active'] .durationLine {
+  transform: none;
+  transition: transform 520ms var(--ease-out) 200ms;
+}
+
+.durationLabel {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.stationTitle {
+  margin-top: 18px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 2.7vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--color-plum);
+  text-wrap: balance;
+}
+
+.org {
+  margin-top: 8px;
+  font-weight: 700;
+  font-size: clamp(17px, 1.4vw, 21px);
+  color: var(--color-magenta);
+}
+
+.org span {
+  font-weight: 500;
+  color: var(--color-plum-soft);
+}
+
+.grade {
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--color-plum);
+}
+
+.highlights {
+  display: grid;
+  gap: 6px;
+  max-width: 62ch;
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-plum);
+}
+
+.highlights li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.highlights li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  width: 10px;
+  height: 1.5px;
+  background: var(--color-magenta);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.skills li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgb(30 18 38 / 0.18);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-plum);
+}
+
+/* Tablet: tighter labels and type. */
+@media (max-width: 1023px) {
+  .body {
+    grid-template-columns: minmax(170px, 0.7fr) 1px minmax(0, 1.8fr);
+    gap: 32px;
+  }
+
+  .stepLabel {
+    font-size: 13px;
+  }
+
+  .stepYears {
+    font-size: 12px;
+  }
+
+  .highlights {
+    font-size: 15px;
+  }
+}
+
+/* Phones: dots only, a smaller stack above the details, swipe to switch. */
+@media (max-width: 767px) {
+  .head {
+    gap: 12px;
+  }
+
+  .counter {
+    font-size: 24px;
+  }
+
+  .timeline {
+    margin-top: 28px;
+  }
+
+  .rail {
+    top: 23px;
+  }
+
+  .step {
+    padding: 10px 0;
+  }
+
+  .dot {
+    margin-bottom: 0;
+  }
+
+  .stepLabel,
+  .stepYears {
+    display: none;
+  }
+
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .stationTitle {
+    font-size: 26px;
+  }
+
+  .highlights {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railFill,
+  .dot,
+  .dot::after,
+  .check,
+  .stepLabel,
+  .panel > *,
+  .panel[data-state='active'] > *,
+  .durationLine,
+  .panel[data-state='active'] .durationLine {
+    transition: none;
+  }
+
+  .counterCurrent {
+    animation: none;
+  }
+}

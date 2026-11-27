@@ -1,0 +1,239 @@
+.hero {
+  position: relative;
+}
+
+/* One normal screen: the hero scrolls away like any section, the stack reacts while it does. */
+.frame {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  padding-top: var(--header-h);
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/*
+ * The gradient of the shape drifts slowly. Each stop moves between two or three neighbouring tones of similar
+ * brightness and returns to its start, so the 18 s cycle loops without a seam. The stops run out of phase.
+ */
+.stop {
+  animation-duration: 18s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.stop1 {
+  animation-name: drift-plum;
+}
+
+.stop2 {
+  animation-name: drift-deep;
+  animation-delay: -4s;
+}
+
+.stop3 {
+  animation-name: drift-violet;
+  animation-delay: -8s;
+}
+
+.stop4 {
+  animation-name: drift-rose;
+  animation-delay: -12s;
+}
+
+.stop5 {
+  animation-name: drift-coral;
+  animation-delay: -15s;
+}
+
+/* Paused while the hero is off screen (the layer stack marks the section). */
+.hero[data-visible='false'] .stop {
+  animation-play-state: paused;
+}
+
+@keyframes drift-plum {
+  0%,
+  100% {
+    stop-color: #2e1640;
+  }
+  50% {
+    stop-color: #3a1852;
+  }
+}
+
+@keyframes drift-deep {
+  0%,
+  100% {
+    stop-color: #47215f;
+  }
+  33% {
+    stop-color: #55246c;
+  }
+  66% {
+    stop-color: #3f2366;
+  }
+}
+
+@keyframes drift-violet {
+  0%,
+  100% {
+    stop-color: #7e3c97;
+  }
+  33% {
+    stop-color: #93409a;
+  }
+  66% {
+    stop-color: #6f3f9f;
+  }
+}
+
+@keyframes drift-rose {
+  0%,
+  100% {
+    stop-color: #d4508a;
+  }
+  33% {
+    stop-color: #e0587c;
+  }
+  66% {
+    stop-color: #c7529c;
+  }
+}
+
+@keyframes drift-coral {
+  0%,
+  100% {
+    stop-color: #ff9e78;
+  }
+  50% {
+    stop-color: #fb8c82;
+  }
+}
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  height: 100%;
+  gap: 2vw;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  padding-left: 48px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+  animation: soft-in 700ms var(--ease-out) both;
+}
+
+/* The two disciplines in pink, the separator stays dark. */
+.eyebrow span {
+  color: var(--color-magenta);
+}
+
+.title {
+  margin-top: 20px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(46px, 5.8vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.line {
+  display: block;
+  clip-path: inset(-0.3em -0.1em -0.15em -0.1em);
+  animation: line-in 800ms var(--ease-out) both;
+}
+
+.line + .line {
+  animation-delay: 90ms;
+}
+
+.intro {
+  max-width: 38ch;
+  margin-top: 24px;
+  font-size: clamp(17px, 1.35vw, 21px);
+  line-height: 1.5;
+  color: var(--color-plum);
+  animation: soft-in 700ms var(--ease-out) 350ms both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  animation: soft-in 700ms var(--ease-out) 450ms both;
+}
+
+@keyframes line-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.35em);
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .frame {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 56px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .copy {
+    padding-left: 0;
+  }
+
+  .title {
+    font-size: clamp(42px, 11vw, 72px);
+  }
+
+  .backdrop {
+    top: 0;
+    height: calc(var(--header-h) + clamp(260px, 66vw, 480px));
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+}
+
+@media (max-width: 479px) {
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stop,
+  .eyebrow,
+  .line,
+  .intro,
+  .actions {
+    animation: none;
+  }
+}

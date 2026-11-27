@@ -1,0 +1,283 @@
+.section {
+  position: relative;
+  /* The 3D object may reach past the column, never past the page. */
+  overflow-x: clip;
+  padding-block: clamp(72px, 8vw, 112px) clamp(40px, 5vw, 72px);
+}
+
+/* Content 55 %, visual 45 %. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+/* Entry, played once: every text block fades up after the previous one. */
+.content > :not(.actions) {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 420ms ease,
+    transform 520ms var(--ease-out);
+  transition-delay: calc(var(--i) * 70ms);
+}
+
+.section[data-in='true'] .content > :not(.actions) {
+  opacity: 1;
+  transform: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plum);
+}
+
+/* The accent line grows from left to right. */
+.eyebrow::after {
+  content: '';
+  width: 40px;
+  height: 1.5px;
+  background: var(--color-magenta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-out) 120ms;
+}
+
+.section[data-in='true'] .eyebrow::after {
+  transform: none;
+}
+
+.title {
+  margin-top: 14px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--section-title-size);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--color-plum);
+  text-wrap: balance;
+}
+
+.title span {
+  color: var(--color-magenta);
+}
+
+.text {
+  max-width: 42ch;
+  margin-top: 18px;
+  font-size: clamp(17px, 1.3vw, 19px);
+  line-height: 1.55;
+  color: var(--color-plum-soft);
+}
+
+/* Contact buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.actions li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 360ms ease,
+    transform 420ms var(--ease-out);
+  transition-delay: calc(var(--i) * 70ms + 80ms);
+}
+
+.section[data-in='true'] .actions li {
+  opacity: 1;
+  transform: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+.primary {
+  background: var(--color-magenta);
+  color: #fff;
+  box-shadow: 0 12px 24px -14px rgb(214 24 111 / 0.7);
+}
+
+.outline {
+  color: var(--color-plum);
+  box-shadow: inset 0 0 0 1.5px rgb(30 18 38 / 0.2);
+}
+
+.outline svg {
+  transition: transform 200ms var(--ease-out);
+}
+
+.external {
+  display: inline-flex;
+  margin-left: -2px;
+  color: var(--color-plum-soft);
+  transition:
+    transform 200ms var(--ease-out),
+    color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: var(--color-magenta-strong);
+  }
+
+  .outline:hover {
+    background: rgb(30 18 38 / 0.05);
+    box-shadow: inset 0 0 0 1.5px rgb(30 18 38 / 0.35);
+  }
+
+  .outline:hover > svg {
+    transform: scale(1.08);
+  }
+
+  .outline:hover .external {
+    color: var(--color-magenta);
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Quiet copyable address */
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border-radius: 10px;
+  font-size: 15px;
+  color: var(--color-plum-soft);
+  transition: color 180ms ease;
+}
+
+.copyButton:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+
+.copyAddress {
+  overflow-wrap: anywhere;
+}
+
+/* Copy and check share one cell and swap with a short crossfade. */
+.copyIcon {
+  display: grid;
+  color: var(--color-magenta);
+}
+
+.copyIcon > svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--ease-out);
+}
+
+.copyIcon > svg:last-child {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.copyButton[data-state='copied'] .copyIcon > svg:first-child {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.copyButton[data-state='copied'] .copyIcon > svg:last-child {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .copyButton:hover {
+    color: var(--color-plum);
+  }
+}
+
+.copied {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-magenta);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 180ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.copied[data-show='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+/* Phones: the invitation and full-width buttons first, the small visual below them. */
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .actions li {
+    flex: 1 1 100%;
+  }
+
+  .button {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content > :not(.actions),
+  .actions li,
+  .eyebrow::after {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

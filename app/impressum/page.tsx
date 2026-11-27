@@ -1,7 +1,10 @@
+import type { Metadata } from 'next'
+import LegalPage from '@/app/components/layout/LegalPage/LegalPage'
+
+export const metadata: Metadata = {
+  title: 'Impressum – Denis Risken',
+}
+
 export default function Impressum() {
-    return (
-        <div>
-            <h1>Impressum</h1>
-        </div>
-    );
+  return <LegalPage title="Impressum" />
 }

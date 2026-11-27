@@ -1,9 +1,38 @@
-export type IconIds = 'github' | 'linkedin' | 'react' | 'tailwind' | 'angular' | 'javascript' |'typescript' | 'html' | 'css' | 'sass' | 'figma' | 'blender' | 'chevronDown'
+export type IconIds =
+  | 'github'
+  | 'linkedin'
+  | 'react'
+  | 'tailwind'
+  | 'angular'
+  | 'javascript'
+  | 'typescript'
+  | 'html'
+  | 'css'
+  | 'sass'
+  | 'figma'
+  | 'blender'
+  | 'threejs'
+  | 'nextjs'
+  | 'chevronDown'
 
-export type IconProps = {
-  id: IconIds
-  pointer?: boolean
-  size?: number
-}
-
-export default {}
+export type UiIconName =
+  | 'github'
+  | 'linkedin'
+  | 'arrow-up-right'
+  | 'arrow-left'
+  | 'arrow-right'
+  | 'arrow-down'
+  | 'download'
+  | 'copy'
+  | 'check'
+  | 'close'
+  | 'menu'
+  | 'mail'
+  | 'code'
+  | 'layers'
+  | 'cube'
+  | 'gamepad'
+  | 'music'
+  | 'dumbbell'
+  | 'chef-hat'
+  | 'clapperboard'

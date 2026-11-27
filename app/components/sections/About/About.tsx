@@ -1,27 +1,64 @@
-import React from 'react'
-import PresentationCard from '@/app/components/ui/PresentationCard'
+'use client'
 
-function About() {
-    return (
-        <section id="about" className="page-container mb-28">
-            <h2>About Me</h2>
+import { useRef, useState } from 'react'
+import { focusAreas, profile } from '@/app/data/data'
+import { FocusId } from '@/app/models/profile'
+import { useInViewOnce } from '@/app/hooks/useInViewOnce'
+import { Icon } from '@/app/components/ui/Icon'
+import { RevealHeading } from '@/app/components/ui/RevealHeading'
+import FocusVisual from './FocusVisual'
+import TechStack from './TechStack'
+import Interests from './Interests'
+import styles from './About.module.css'
 
-            <div className="flex flex-col gap-8">
-                <PresentationCard
-                    title="Carrier"
-                    content="My technical expertise lies in Angular, which I use daily together with TypeScript and SCSS. I also have solid experience in SEO, UX design, and enjoy working with Figma to create user-friendly interfaces. In my free time, I expand my skill set by building personal projects with React, Next.js, and Tailwind CSS, always staying up to date with new technologies. Additionally, I’m passionate about 3D modeling and use Blender to bring creative ideas to life in three-dimensional form."
-                />
-                <PresentationCard
-                    title="Knowledge"
-                    content="I studied Computer Visualization and Design at the Hamm-Lippstadt University of Applied Sciences – a program that combines technology and creativity. During my studies, I designed user interfaces, developed my first websites, and gained experience with CAD software as well as topics like Augmented and Virtual Reality. After graduating, I began my career as a Frontend Developer in the e-commerce sector, where I still work today. I develop shop interfaces using Angular and Composable Storefront – a role that perfectly blends technical precision with creative design."
-                />
-                <PresentationCard
-                    title="Interests"
-                    content="I’m passionate about new technologies and love experimenting on the computer—whether coding or playing video games. Away from the screen, I enjoy cooking, staying active through fitness, and am a devoted fan of series and films. Creativity, technology, and curiosity drive me—both professionally and personally."
-                />
+export default function About() {
+  const [focusId, setFocusId] = useState<FocusId>('development')
+  const focus = focusAreas.find(f => f.id === focusId) ?? focusAreas[0]
+  const dividerRef = useRef<HTMLDivElement>(null)
+  const dividerIn = useInViewOnce(dividerRef)
+
+  return (
+    <section id="ueber-mich" className={styles.section} aria-labelledby="ueber-mich-title">
+
+      <div className="page-wrap">
+        <div className={styles.top}>
+          <div className={styles.intro}>
+            <p className={styles.eyebrow}>Über mich</p>
+            <RevealHeading id="ueber-mich-title" className={styles.title}>
+              Design meets <em>Code.</em>
+            </RevealHeading>
+            <p className={styles.text}>{profile.about}</p>
+
+            <div className={styles.focus} role="group" aria-label="Schwerpunkt wählen">
+              {focusAreas.map(f => (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={f.id === focusId}
+                  aria-controls="about-visual"
+                  onClick={() => setFocusId(f.id)}
+                >
+                  <Icon name={f.icon} size={18} />
+                  {f.label}
+                </button>
+              ))}
             </div>
-        </section>
-    )
-}
+          </div>
 
-export default About
+          <FocusVisual id="about-visual" focus={focus} />
+        </div>
+
+        <div ref={dividerRef} className={styles.divider} data-in={dividerIn} aria-hidden="true">
+          <span />
+          <Icon name="code" size={20} />
+          <span />
+        </div>
+
+        <div className={styles.bottom}>
+          <TechStack />
+          <Interests />
+        </div>
+      </div>
+    </section>
+  )
+}

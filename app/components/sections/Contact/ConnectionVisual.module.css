@@ -1,0 +1,268 @@
+/* Animatable state of the object: 0 = apart, 1 = joined; 0 = rest, 1 = pulled closer by the mail button. */
+@property --join {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --grow {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --link {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.scene {
+  --join: 0;
+  --grow: 0;
+  --link: 0;
+  --fit: 1;
+  position: relative;
+  width: 100%;
+  height: 460px;
+  transition:
+    --join 950ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+    --grow 520ms var(--ease-out) 700ms,
+    --link 460ms var(--ease-in-out);
+}
+
+.scene[data-play='true'] {
+  --join: 1;
+  --grow: 1;
+}
+
+.scene[data-linked='true'] {
+  --link: 1;
+  transition:
+    --join 950ms cubic-bezier(0.22, 1, 0.36, 1) 150ms,
+    --grow 520ms var(--ease-out) 700ms,
+    --link 380ms var(--ease-out);
+}
+
+.fit {
+  position: absolute;
+  inset: 0;
+  perspective: 1300px;
+  perspective-origin: 50% 30%;
+  transform: scale(var(--fit));
+}
+
+/*
+ * Geometry in px, on the plane of the rig. Plate A lies at the origin, plate B sits higher (z) and further back (y).
+ * The bridge runs from a point inside A to a point under B; its length and angle follow from both positions.
+ */
+.rig {
+  --mx: 0;
+  --my: 0;
+  --ay: calc(36 * (1 - var(--join)));
+  --by: calc(-1 * (172 + 70 * (1 - var(--join)) - 16 * var(--link)));
+  --bz: calc(92 + 48 * (1 - var(--join)) - 14 * var(--link) + 5 * var(--mx));
+  --p1: calc(var(--ay) + 34);
+  --p2: calc(var(--by) + 150 - 34);
+  --dy: calc(var(--p1) - var(--p2));
+  position: absolute;
+  left: calc(50% - 75px);
+  top: calc(50% + 24px);
+  width: 150px;
+  height: 150px;
+  transform-style: preserve-3d;
+  transform-origin: 75px -10px 46px;
+  transform: rotateX(calc(57deg - var(--my) * 4deg)) rotateZ(calc(-42deg + var(--mx) * 5deg));
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.plateA {
+  transform: translate3d(0, calc(var(--ay) * 1px), 0);
+}
+
+.plateB {
+  transform: translate3d(0, calc(var(--by) * 1px), calc(var(--bz) * 1px));
+}
+
+/* Material thickness: thin planes under the face, slightly darker towards the bottom. */
+.slice,
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+}
+
+.slice {
+  transform: translateZ(calc(var(--s) * -2.2px));
+}
+
+.plateA .slice {
+  background: color-mix(in srgb, #c42f5c calc(100% - var(--s) * 6%), #8f1f48);
+}
+
+.plateB .slice {
+  background: color-mix(in srgb, #2b1138 calc(100% - var(--s) * 6%), #160819);
+}
+
+.plateA .face {
+  background: linear-gradient(135deg, #ffa077 0%, #f86a7c 40%, var(--color-pink) 68%, #d6186f 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+.plateB .face {
+  background: linear-gradient(135deg, #9a4cb8 0%, var(--color-violet) 38%, #4b1a63 72%, var(--color-aubergine) 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+}
+
+/* Soft light on the surface, following the pointer a little. */
+.face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at calc(28% + var(--mx) * 14%) calc(24% + var(--my) * 14%),
+    rgb(255 255 255 / 0.42),
+    rgb(255 255 255 / 0) 58%
+  );
+}
+
+.plateB .face::after {
+  background: radial-gradient(
+    circle at calc(28% + var(--mx) * 14%) calc(24% + var(--my) * 14%),
+    rgb(222 170 245 / 0.42),
+    rgb(222 170 245 / 0) 60%
+  );
+}
+
+/* The organic bridge: a gradient band with a soft waist, grown from plate A towards plate B. */
+.bridge {
+  --len: hypot(var(--dy), var(--bz));
+  position: absolute;
+  left: 22px;
+  top: 0;
+  width: 106px;
+  height: calc(var(--len) * 1px);
+  transform-origin: 50% 100%;
+  transform: translateY(calc((var(--p1) - var(--len)) * 1px)) rotateX(calc(-1 * atan2(var(--bz), var(--dy)))) scaleY(var(--grow));
+  border-radius: 30px;
+  background: linear-gradient(to top, #f0507e 0%, #c4378c 45%, #7f2d99 100%);
+  opacity: calc(0.72 + 0.2 * var(--link));
+  filter: saturate(calc(1 + 0.3 * var(--link)));
+  mask:
+    radial-gradient(62% 52% at -40% 50%, #0000 98%, #000) intersect,
+    radial-gradient(62% 52% at 140% 50%, #0000 98%, #000);
+}
+
+/* Thin orbit around both layers, drawn once. */
+.orbit {
+  position: absolute;
+  left: -145px;
+  top: -230px;
+  width: 440px;
+  height: 440px;
+  overflow: visible;
+  transform: translateZ(46px);
+  pointer-events: none;
+}
+
+.orbitLine {
+  fill: none;
+  stroke: var(--color-pink);
+  stroke-width: 1.6;
+  stroke-opacity: 0.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 650ms var(--ease-out) 900ms;
+}
+
+.dots {
+  transform-box: view-box;
+  transform-origin: 220px 220px;
+  transform: rotate(calc(var(--link) * 22deg));
+  opacity: 0;
+  transition: opacity 260ms ease 1450ms;
+}
+
+.dots circle:first-child {
+  fill: var(--color-pink);
+}
+
+.dots circle:last-child {
+  fill: var(--color-magenta);
+}
+
+.scene[data-play='true'] .orbitLine {
+  stroke-dashoffset: 0;
+}
+
+.scene[data-play='true'] .dots {
+  opacity: 1;
+}
+
+/* Contact shadows on an imagined floor below the object. */
+.shadow {
+  position: absolute;
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(42 18 54 / 0.32), rgb(42 18 54 / 0));
+  filter: blur(8px);
+}
+
+.shadowA {
+  transform: translate3d(calc(var(--mx) * -6px), calc(var(--ay) * 1px + 6px), -34px);
+}
+
+.shadowB {
+  opacity: 0.45;
+  transform: translate3d(calc(var(--mx) * -10px), calc(var(--by) * 1px + 10px), -34px);
+}
+
+@media (max-width: 1279px) {
+  .scene {
+    --fit: 0.86;
+    height: 420px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .scene {
+    --fit: 0.74;
+    height: 360px;
+  }
+}
+
+@media (max-width: 767px) {
+  .scene {
+    --fit: 0.56;
+    height: 270px;
+  }
+}
+
+/* Reduced motion: shown joined right away, no entry, no tilt. */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    --join: 1;
+    --grow: 1;
+    transition: none;
+  }
+
+  .scene[data-linked='true'] {
+    transition: none;
+  }
+
+  .orbitLine {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .dots {
+    opacity: 1;
+    transition: none;
+  }
+}

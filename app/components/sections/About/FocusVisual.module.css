@@ -1,0 +1,327 @@
+.visual {
+  --mx: 0;
+  --my: 0;
+  --switch-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+}
+
+/* Organic shapes behind the window, from the portfolio gradient. */
+.blobs {
+  position: absolute;
+  inset: -4% -6% -2% -4%;
+  width: 110%;
+  height: 106%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.blobWarm,
+.blobCool {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 700ms ease,
+    transform 900ms var(--switch-ease);
+}
+
+.blobWarm {
+  fill-opacity: 0.85;
+}
+
+.blobCool {
+  fill-opacity: 0.9;
+}
+
+.visual[data-in='true'] .blobWarm,
+.visual[data-in='true'] .blobCool {
+  opacity: 1;
+  transform: none;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 40% 40%;
+}
+
+/* The main window: tilted towards the text, following the pointer a little. */
+.main {
+  position: absolute;
+  left: 4%;
+  top: 9%;
+  width: 84%;
+  height: 70%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(-16deg + var(--mx) * 6deg)) rotateX(calc(7deg - var(--my) * 5deg)) rotateZ(1deg);
+  transition: transform 500ms var(--switch-ease);
+}
+
+.depth {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateZ(-120px);
+  transition:
+    opacity 600ms ease,
+    transform 900ms var(--switch-ease);
+}
+
+.visual[data-in='true'] .depth {
+  opacity: 1;
+  transform: none;
+}
+
+.window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #241431;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 40px 70px -30px rgb(42 18 54 / 0.6),
+    0 10px 30px -12px rgb(107 42 140 / 0.35);
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 40px;
+  padding: 0 16px;
+  flex: none;
+  background: #2c1a3a;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+}
+
+.dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.dots i:nth-child(2) {
+  background: #ffb547;
+}
+
+.dots i:nth-child(3) {
+  background: #4cc98a;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 8px 8px 0 0;
+  align-self: flex-end;
+  background: #241431;
+  color: #e9dcef;
+  font: 500 12.5px var(--font-sans);
+  animation: tab-in 260ms var(--ease-out) both;
+}
+
+.tab svg {
+  color: var(--color-magenta-glow);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  transform-style: preserve-3d;
+}
+
+/* The small panel in front: it moves to another corner with every focus. */
+.side {
+  position: absolute;
+  z-index: 2;
+  width: 44%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    0 30px 50px -24px rgb(42 18 54 / 0.45);
+  color: var(--color-plum);
+  opacity: 0;
+  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px + 30px), 0) rotateY(-10deg);
+  transition:
+    left 560ms var(--switch-ease),
+    top 560ms var(--switch-ease),
+    opacity 500ms ease 250ms,
+    transform 560ms var(--switch-ease);
+}
+
+.visual[data-in='true'] .side {
+  opacity: 1;
+  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px), 0) rotateY(-10deg);
+}
+
+.visual[data-focus='development'] .side {
+  left: 54%;
+  top: 52%;
+}
+
+.visual[data-focus='design'] .side {
+  left: 58%;
+  top: 2%;
+}
+
+.sideInner {
+  animation: side-in 260ms var(--ease-out) both;
+}
+
+.sideTitle {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.points {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.points i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes side-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@media (max-width: 1023px) {
+  .main {
+    transform: rotateY(-8deg) rotateX(4deg);
+  }
+
+  .side {
+    width: 52%;
+    padding: 14px 16px;
+    transform: rotateY(-6deg);
+  }
+
+  .visual[data-in='true'] .side {
+    transform: rotateY(-6deg);
+  }
+
+  .points {
+    font-size: 13px;
+  }
+}
+
+/* Phones and small tablets: a taller format so the side panel sits below the window and never reaches into the next block. */
+@media (max-width: 767px) {
+  .visual {
+    aspect-ratio: 3 / 4;
+  }
+
+  .main {
+    left: 0;
+    top: 2%;
+    width: 100%;
+    height: 50%;
+  }
+
+  .side {
+    width: 78%;
+    padding: 12px 14px;
+  }
+
+  .visual[data-focus='development'] .side,
+  .visual[data-focus='design'] .side {
+    left: 22%;
+    top: 46%;
+  }
+
+  .sideTitle {
+    font-size: 13px;
+  }
+
+  .points {
+    gap: 3px;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .bar {
+    height: 32px;
+  }
+
+  .tab {
+    height: 24px;
+    font-size: 11px;
+  }
+}
+
+/* Small tablets: the panel text needs fewer lines, so a square format is enough. */
+@media (min-width: 480px) and (max-width: 767px) {
+  .visual {
+    aspect-ratio: 1 / 1;
+  }
+
+  .main {
+    height: 56%;
+  }
+
+  .visual[data-focus='development'] .side,
+  .visual[data-focus='design'] .side {
+    top: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main,
+  .depth,
+  .side,
+  .blobWarm,
+  .blobCool {
+    transition: none;
+  }
+
+  .tab,
+  .sideInner {
+    animation: none;
+  }
+}
