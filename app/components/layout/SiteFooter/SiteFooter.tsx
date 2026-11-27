@@ -3,13 +3,19 @@ import { legalInformationNav, profile } from '@/app/data/data'
 import { Icon } from '@/app/components/ui/Icon'
 import { Logo } from '@/app/components/ui/Logo'
 import styles from './SiteFooter.module.css'
+import { withBasePath } from '@/app/lib/basePath'
 
 /** A slim dark violet band: logo and copyright on the left, legal links and "back to top" on the right. */
 export default function SiteFooter() {
   return (
     <footer className={styles.footer}>
       {/* Pink sweep at the right edge, fading into the violet in a soft curve. */}
-      <svg className={styles.curve} viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+      <svg
+        className={styles.curve}
+        viewBox="0 0 400 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <defs>
           <linearGradient id="footer-sweep" x1="1" y1="0.3" x2="0" y2="0.7">
             <stop offset="0" stopColor="#f0509c" />
@@ -22,7 +28,11 @@ export default function SiteFooter() {
       </svg>
       <div className={`page-wrap ${styles.inner}`}>
         <div className={styles.left}>
-          <a href="/#start" className={styles.brand} aria-label={`${profile.name}, zum Seitenanfang`}>
+          <a
+            href={withBasePath('/#start')}
+            className={styles.brand}
+            aria-label={`${profile.name}, zum Seitenanfang`}
+          >
             <Logo className={styles.logo} />
           </a>
           <span className={styles.divider} aria-hidden="true" />

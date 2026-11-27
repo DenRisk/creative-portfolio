@@ -8,6 +8,7 @@ import EffortTag from './EffortTag'
 import { Button, ButtonLink } from '@/app/components/ui/Button'
 import { Icon } from '@/app/components/ui/Icon'
 import styles from './ProjectDialog.module.css'
+import { withBasePath } from '@/app/lib/basePath'
 
 type Props = {
   project: Project | null
@@ -53,7 +54,7 @@ export default function ProjectDialog({ project, onClose }: Props) {
           </h3>
           <div className={styles.image}>
             <Image
-              src={project.image.src}
+              src={withBasePath(project.image.src)}
               alt={project.image.alt}
               fill
               sizes="(min-width: 768px) 720px, 92vw"

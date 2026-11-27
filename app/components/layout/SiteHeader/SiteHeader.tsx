@@ -7,6 +7,7 @@ import { Icon } from '@/app/components/ui/Icon'
 import { ButtonLink } from '@/app/components/ui/Button'
 import { Logo } from '@/app/components/ui/Logo'
 import styles from './SiteHeader.module.css'
+import { withBasePath } from '@/app/lib/basePath'
 
 const sectionIds = mainNav.map(n => n.id)
 
@@ -59,7 +60,11 @@ export default function SiteHeader() {
   return (
     <header className={styles.header} data-scrolled={scrolled}>
       <div className="page-wrap flex h-full items-center justify-between gap-6">
-        <a href="/#start" className={styles.brand} aria-label={`${profile.name}, zum Seitenanfang`}>
+        <a
+          href={withBasePath('/#start')}
+          className={styles.brand}
+          aria-label={`${profile.name}, zum Seitenanfang`}
+        >
           <Logo className={styles.logo} />
         </a>
 
@@ -68,7 +73,7 @@ export default function SiteHeader() {
             {mainNav.map(item => (
               <li key={item.id}>
                 <a
-                  href={`/#${item.id}`}
+                  href={withBasePath(`/#${item.id}`)}
                   className={styles.link}
                   aria-current={active === item.id ? 'true' : undefined}
                 >
@@ -82,7 +87,13 @@ export default function SiteHeader() {
         <div className="flex items-center gap-3">
           {contact.cvUrl && (
             <span className="hidden lg:block">
-              <ButtonLink href={contact.cvUrl} download variant="outline" icon="download" className="!min-h-11">
+              <ButtonLink
+                href={contact.cvUrl}
+                download
+                variant="outline"
+                icon="download"
+                className="!min-h-11"
+              >
                 Lebenslauf
               </ButtonLink>
             </span>
@@ -111,7 +122,10 @@ export default function SiteHeader() {
         aria-label="Menü"
         hidden={!open}
       >
-        <div className="page-wrap flex items-center justify-between" style={{ height: 'var(--header-h)' }}>
+        <div
+          className="page-wrap flex items-center justify-between"
+          style={{ height: 'var(--header-h)' }}
+        >
           <Logo className={styles.logo} />
           <button type="button" className={styles.toggle} onClick={() => close()}>
             <Icon name="close" size={20} />
@@ -121,8 +135,16 @@ export default function SiteHeader() {
         <nav aria-label="Hauptnavigation mobil" className="page-wrap">
           <ul className="flex flex-col">
             {mainNav.map((item, i) => (
-              <li key={item.id} style={{ '--i': i } as React.CSSProperties} className={styles.panelItem}>
-                <a href={`/#${item.id}`} className={styles.panelLink} onClick={() => close(false)}>
+              <li
+                key={item.id}
+                style={{ '--i': i } as React.CSSProperties}
+                className={styles.panelItem}
+              >
+                <a
+                  href={withBasePath(`/#${item.id}`)}
+                  className={styles.panelLink}
+                  onClick={() => close(false)}
+                >
                   {item.label}
                 </a>
               </li>
@@ -130,7 +152,10 @@ export default function SiteHeader() {
           </ul>
         </nav>
         <div className="page-wrap mt-auto flex flex-col gap-3 pb-10">
-          <a href={`mailto:${contact.email}`} className="inline-flex min-h-11 items-center text-on-dark-soft underline underline-offset-4">
+          <a
+            href={`mailto:${contact.email}`}
+            className="inline-flex min-h-11 items-center text-on-dark-soft underline underline-offset-4"
+          >
             {contact.email}
           </a>
           {contact.cvUrl && (

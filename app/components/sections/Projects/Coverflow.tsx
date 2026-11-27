@@ -6,6 +6,7 @@ import { Project } from '@/app/models/project'
 import { ringOffset } from '@/app/lib/projects'
 import { useMediaQuery } from '@/app/hooks/useMediaQuery'
 import styles from './Coverflow.module.css'
+import { withBasePath } from '@/app/lib/basePath'
 
 type CoverflowProps = {
   projects: Project[]
@@ -198,7 +199,7 @@ export default function Coverflow({
               <span className={styles.frame}>
                 <span className={styles.display}>
                   <Image
-                    src={project.image.src}
+                    src={withBasePath(project.image.src)}
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 40vw, 80vw"
