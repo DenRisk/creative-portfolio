@@ -26,7 +26,7 @@ export default function Contact() {
             Lass uns sprechen<span>.</span>
           </h2>
           <p className={styles.text} style={{ '--i': 2 } as CSSProperties}>
-            Du hast ein Projekt, eine Idee oder möchtest dich einfach austauschen? Schreib mir gerne!
+            Lust auf Austausch? Ich freue mich über eine Nachricht.
           </p>
 
           <ul className={styles.actions}>
