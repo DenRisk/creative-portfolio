@@ -7,8 +7,7 @@ import { FocusArea, Profile } from '@/app/models/profile'
 export const profile: Profile = {
   name: 'Denis Risken',
   role: 'Frontend-Entwickler',
-  intro:
-    'Frontend-Entwicklung mit einem Blick für Design, Visualisierung und interaktive Erlebnisse.',
+  intro: 'Frontend-Entwicklung mit einem Auge für Design und UX.',
   about:
     'Ich entwickle moderne Web-Anwendungen, bei denen durchdachtes Design und sauberer Code eine starke User Experience bilden. Durch mein Studium der Computervisualistik und Design verbinde ich technische Entwicklung mit einem fundierten Verständnis für visuelle Gestaltung.',
   languages: [

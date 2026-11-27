@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     'Portfolio von Denis Risken: Frontend-Entwickler mit einem Studium der Computervisualistik und Design. Projekte, Werdegang und Kontakt.',
   openGraph: {
     title: 'Denis Risken – Frontend-Entwickler',
-    description: 'Frontend-Entwicklung mit einem Blick für Design, Visualisierung und interaktive Erlebnisse.',
+    description: 'Frontend-Entwicklung mit einem Auge für Design und UX.',
     type: 'website',
     locale: 'de_DE',
   },
