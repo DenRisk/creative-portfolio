@@ -151,19 +151,13 @@ export default function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="page-wrap mt-auto flex flex-col gap-3 pb-10">
-          <a
-            href={`mailto:${contact.email}`}
-            className="inline-flex min-h-11 items-center text-on-dark-soft underline underline-offset-4"
-          >
-            {contact.email}
-          </a>
-          {contact.cvUrl && (
+        {contact.cvUrl && (
+          <div className="page-wrap mt-auto pb-10">
             <ButtonLink href={contact.cvUrl} download tone="dark" variant="outline" icon="download">
               Lebenslauf
             </ButtonLink>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </header>
   )
