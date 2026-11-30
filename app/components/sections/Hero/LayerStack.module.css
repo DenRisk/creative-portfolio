@@ -140,13 +140,15 @@
 @media (max-width: 1023px) {
   .stage {
     order: -1;
-    height: clamp(260px, 66vw, 480px);
+    /* Same height as the backdrop in Hero.module.css. */
+    height: clamp(320px, 80vw, 540px);
     margin-inline: calc(-1 * var(--gutter));
   }
 
+  /* Low enough that the raised top layer stays clear of the header. */
   .stack {
     left: 52%;
-    top: 54%;
+    top: 66%;
     width: min(74vw, 500px);
   }
 

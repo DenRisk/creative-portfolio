@@ -211,15 +211,17 @@
 
   .copy {
     padding-left: 0;
+    margin-top: clamp(28px, 7vw, 48px);
   }
 
   .title {
     font-size: clamp(42px, 11vw, 72px);
   }
 
+  /* Same height as the layer stage in LayerStack.module.css. */
   .backdrop {
     top: 0;
-    height: calc(var(--header-h) + clamp(260px, 66vw, 480px));
+    height: calc(var(--header-h) + clamp(320px, 80vw, 540px));
     mask-image: linear-gradient(#000 78%, transparent);
   }
 }
