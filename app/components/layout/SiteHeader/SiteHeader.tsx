@@ -122,17 +122,23 @@ export default function SiteHeader() {
         aria-label="Menü"
         hidden={!open}
       >
+        {/* The hero's layer motif, faint in the corner. */}
+        <div className={styles.panelLayers} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+
         <div
-          className="page-wrap flex items-center justify-between"
+          className="page-wrap relative flex items-center justify-between"
           style={{ height: 'var(--header-h)' }}
         >
           <Logo className={styles.logo} />
-          <button type="button" className={styles.toggle} onClick={() => close()}>
+          <button type="button" className={styles.close} onClick={() => close()} aria-label="Menü schließen">
             <Icon name="close" size={20} />
-            <span>Schließen</span>
           </button>
         </div>
-        <nav aria-label="Hauptnavigation mobil" className="page-wrap">
+        <nav aria-label="Hauptnavigation mobil" className={`page-wrap relative ${styles.panelNav}`}>
           <ul className="flex flex-col">
             {mainNav.map((item, i) => (
               <li
@@ -143,21 +149,43 @@ export default function SiteHeader() {
                 <a
                   href={withBasePath(`/#${item.id}`)}
                   className={styles.panelLink}
+                  aria-current={(active ?? 'start') === item.id ? 'true' : undefined}
                   onClick={() => close(false)}
                 >
-                  {item.label}
+                  <span className={styles.panelNumber} aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className={styles.panelLabel}>{item.label}</span>
+                  <Icon name="arrow-right" size={20} className={styles.panelArrow} />
                 </a>
               </li>
             ))}
           </ul>
         </nav>
-        {contact.cvUrl && (
-          <div className="page-wrap mt-auto pb-10">
+
+        <div className={`page-wrap relative ${styles.panelFoot}`}>
+          <a href={`mailto:${contact.email}`} className={styles.panelMail}>
+            <span className={styles.panelMailIcon} aria-hidden="true">
+              <Icon name="mail" size={16} />
+            </span>
+            {contact.email}
+          </a>
+          <div className="flex flex-wrap gap-3">
+            {contact.social.map(s => (
+              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" className={styles.panelSocial}>
+                <Icon name={s.id === 'github' ? 'github' : 'linkedin'} size={17} />
+                {s.label}
+                <Icon name="arrow-up-right" size={14} className={styles.panelSocialArrow} />
+                <span className="sr-only"> (öffnet in neuem Tab)</span>
+              </a>
+            ))}
+          </div>
+          {contact.cvUrl && (
             <ButtonLink href={contact.cvUrl} download tone="dark" variant="outline" icon="download">
               Lebenslauf
             </ButtonLink>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </header>
   )
