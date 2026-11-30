@@ -162,7 +162,8 @@
     0 30px 50px -24px rgb(42 18 54 / 0.45);
   color: var(--color-plum);
   opacity: 0;
-  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px + 30px), 0) rotateY(-10deg);
+  /* Its own perspective, as it lives outside the stage (see FocusVisual.tsx). */
+  transform: perspective(1600px) translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px + 30px), 0) rotateY(-10deg);
   transition:
     left 560ms var(--switch-ease),
     top 560ms var(--switch-ease),
@@ -172,7 +173,7 @@
 
 .visual[data-in='true'] .side {
   opacity: 1;
-  transform: translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px), 0) rotateY(-10deg);
+  transform: perspective(1600px) translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px), 0) rotateY(-10deg);
 }
 
 .visual[data-focus='development'] .side {
@@ -239,11 +240,11 @@
   .side {
     width: 52%;
     padding: 14px 16px;
-    transform: rotateY(-6deg);
+    transform: perspective(1600px) rotateY(-6deg);
   }
 
   .visual[data-in='true'] .side {
-    transform: rotateY(-6deg);
+    transform: perspective(1600px) rotateY(-6deg);
   }
 
   .points {

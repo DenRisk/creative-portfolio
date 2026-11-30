@@ -111,21 +111,23 @@ export default function FocusVisual({ id, focus }: Props) {
             </div>
           </div>
         </div>
-
-        <aside className={styles.side} aria-live="polite">
-          <div key={focus.id} className={styles.sideInner}>
-            <p className={styles.sideTitle}>{focus.panelTitle}</p>
-            <ul className={styles.points}>
-              {focus.points.map((point, i) => (
-                <li key={point}>
-                  <i style={{ background: dots[i % dots.length] }} aria-hidden="true" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
       </div>
+
+      {/* Outside the stage on purpose: older Safari sorts everything under a perspective by depth
+          and ignores z-index, which pushed this panel behind the tilted window. */}
+      <aside className={styles.side} aria-live="polite">
+        <div key={focus.id} className={styles.sideInner}>
+          <p className={styles.sideTitle}>{focus.panelTitle}</p>
+          <ul className={styles.points}>
+            {focus.points.map((point, i) => (
+              <li key={point}>
+                <i style={{ background: dots[i % dots.length] }} aria-hidden="true" />
+                {point}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
     </div>
   )
 }
