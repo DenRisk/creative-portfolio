@@ -106,7 +106,7 @@
   flex-direction: column;
   overflow: hidden auto;
   background:
-    radial-gradient(120% 60% at 100% 100%, rgb(214 24 111 / 0.28), transparent 60%),
+    radial-gradient(120% 60% at 100% 100%, rgb(214 24 111 / 0.18), transparent 60%),
     radial-gradient(90% 50% at 0% 0%, rgb(126 60 151 / 0.35), transparent 70%),
     var(--color-aubergine);
   color: var(--color-on-dark);
@@ -143,7 +143,6 @@
 
 .close:focus-visible,
 .panelLink:focus-visible,
-.panelMail:focus-visible,
 .panelSocial:focus-visible {
   outline: 2px solid var(--color-magenta-glow);
   outline-offset: 2px;
@@ -208,15 +207,6 @@
   min-width: 0;
 }
 
-.panelArrow {
-  flex: none;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition:
-    opacity 200ms ease,
-    transform 240ms var(--ease-out);
-}
-
 /* The section in view: a lit card with a magenta edge. */
 .panelLink[aria-current='true'] {
   background: linear-gradient(100deg, rgb(214 24 111 / 0.42), rgb(126 60 151 / 0.22) 60%, rgb(214 24 111 / 0.32));
@@ -234,11 +224,6 @@
   background: rgb(214 24 111 / 0.35);
   box-shadow: inset 0 0 0 1px rgb(255 120 180 / 0.6);
   color: #ffd3e6;
-}
-
-.panelLink[aria-current='true'] .panelArrow {
-  opacity: 1;
-  transform: none;
 }
 
 .panelLink:active {
@@ -261,27 +246,6 @@
   margin-top: auto;
   padding-top: 40px;
   padding-bottom: 32px;
-}
-
-.panelMail {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 44px;
-  font-size: 15px;
-  color: var(--color-on-dark);
-  text-decoration: underline;
-  text-decoration-color: rgb(255 255 255 / 0.4);
-  text-underline-offset: 4px;
-}
-
-.panelMailIcon {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
 }
 
 .panelSocial {
@@ -317,34 +281,34 @@
   perspective: 1200px;
 }
 
+/* Calm and flat: an outline, one coloured plane, a faint glass sheet. No glow, no overlapping gradients. */
 .panelLayers span {
   position: absolute;
   inset: 0;
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgb(255 120 180 / 0.55), rgb(214 24 111 / 0.35) 50%, rgb(126 60 151 / 0.3));
-  box-shadow:
-    inset 0 0 0 1px rgb(255 160 200 / 0.35),
-    0 0 40px -6px rgb(214 24 111 / 0.5);
+  border-radius: 14px;
   transform: rotateX(58deg) rotateZ(-32deg) translateZ(calc(var(--n) * 30px));
-  opacity: calc(1 - var(--n) * 0.22);
 }
 
 .panelLayers span:nth-child(1) {
   --n: 0;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
 }
 
 .panelLayers span:nth-child(2) {
   --n: 1;
+  background: linear-gradient(135deg, var(--color-apricot), var(--color-magenta));
+  opacity: 0.45;
 }
 
 .panelLayers span:nth-child(3) {
   --n: 2;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .panel,
-  .panelLink,
-  .panelArrow {
+  .panelLink {
     transition: none;
   }
 }

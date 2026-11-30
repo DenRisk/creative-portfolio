@@ -156,7 +156,6 @@ export default function SiteHeader() {
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span className={styles.panelLabel}>{item.label}</span>
-                  <Icon name="arrow-right" size={20} className={styles.panelArrow} />
                 </a>
               </li>
             ))}
@@ -164,12 +163,6 @@ export default function SiteHeader() {
         </nav>
 
         <div className={`page-wrap relative ${styles.panelFoot}`}>
-          <a href={`mailto:${contact.email}`} className={styles.panelMail}>
-            <span className={styles.panelMailIcon} aria-hidden="true">
-              <Icon name="mail" size={16} />
-            </span>
-            {contact.email}
-          </a>
           <div className="flex flex-wrap gap-3">
             {contact.social.map(s => (
               <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" className={styles.panelSocial}>
