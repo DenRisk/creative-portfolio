@@ -451,6 +451,94 @@
   color: var(--color-plum);
 }
 
+/* Previous/next for layouts where the scroll does not walk through the stations. */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgb(30 18 38 / 0.1);
+}
+
+.pagerHint {
+  min-width: 0;
+  font-size: 15px;
+  color: var(--color-plum-soft);
+}
+
+.pagerHint strong {
+  font-weight: 700;
+  color: var(--color-plum);
+}
+
+.pagerButtons {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+
+.pagerButton {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease,
+    transform 130ms var(--ease-out);
+}
+
+.pagerButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.pagerButton:focus-visible {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 3px;
+}
+
+.pagerButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pagerPrev {
+  color: var(--color-plum);
+  box-shadow: inset 0 0 0 1.5px rgb(91 74 99 / 0.3);
+}
+
+.pagerNext {
+  background: var(--color-magenta);
+  color: #fff;
+  box-shadow: 0 10px 22px -12px rgb(214 24 111 / 0.7);
+}
+
+.pagerNext:disabled {
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pagerPrev:hover:not(:disabled) {
+    background: rgb(30 18 38 / 0.05);
+    box-shadow: inset 0 0 0 1.5px rgb(91 74 99 / 0.5);
+  }
+
+  .pagerNext:hover:not(:disabled) {
+    background: var(--color-magenta-strong);
+  }
+}
+
+/* While pinned, the scroll itself moves through the stations. Must match PIN_QUERY in Career.tsx. */
+@media (min-width: 768px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .pager {
+    display: none;
+  }
+}
+
 /* Tablet: tighter labels and type. */
 @media (max-width: 1023px) {
   .body {

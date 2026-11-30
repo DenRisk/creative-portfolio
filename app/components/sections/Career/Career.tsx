@@ -4,6 +4,7 @@ import { CSSProperties, KeyboardEvent, PointerEvent, useCallback, useEffect, use
 import { skills, stations } from '@/app/data/data'
 import { formatMonths, formatRange, formatYears, stationKindLabel, stationMonths } from '@/app/lib/career'
 import { useMediaQuery } from '@/app/hooks/useMediaQuery'
+import { Icon } from '@/app/components/ui/Icon'
 import CareerStack from './CareerStack'
 import styles from './Career.module.css'
 
@@ -214,6 +215,39 @@ export default function Career() {
                     </article>
                   )
                 })}
+              </div>
+            </div>
+
+            {/* Where the section does not pin, scrolling passes it by: these buttons show that there is more. */}
+            <div className={styles.pager}>
+              <p className={styles.pagerHint} aria-hidden="true">
+                {active < count - 1 ? (
+                  <>
+                    Als Nächstes: <strong>{stations[active + 1].short}</strong>
+                  </>
+                ) : (
+                  'Aktuelle Station'
+                )}
+              </p>
+              <div className={styles.pagerButtons}>
+                <button
+                  type="button"
+                  className={`${styles.pagerButton} ${styles.pagerPrev}`}
+                  onClick={() => go(active - 1)}
+                  disabled={active === 0}
+                  aria-label="Vorherige Station"
+                >
+                  <Icon name="arrow-left" size={20} />
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.pagerButton} ${styles.pagerNext}`}
+                  onClick={() => go(active + 1)}
+                  disabled={active === count - 1}
+                  aria-label={active < count - 1 ? `Nächste Station: ${stations[active + 1].short}` : 'Nächste Station'}
+                >
+                  <Icon name="arrow-right" size={20} />
+                </button>
               </div>
             </div>
           </div>
