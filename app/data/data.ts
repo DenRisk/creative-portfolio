@@ -268,7 +268,7 @@ export const stations: Station[] = [
     place: 'Soest',
     start: '2016-09',
     end: '2017-08',
-    highlights: ['Drei Semester, danach der Wechsel zur Computervisualistik'],
+    highlights: ['Zwei Semester, danach der Wechsel zur Computervisualistik'],
     skills: [],
   },
   {
