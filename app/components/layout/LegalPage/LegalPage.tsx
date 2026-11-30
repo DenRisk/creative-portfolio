@@ -23,7 +23,7 @@ export function PostalAddress({ name }: { name: string }) {
     <address>
       {name}
       <br />
-      Brüder-Grimm-Str. 16
+      Brüder-Grimm-Str. 16a
       <br />
       59302 Oelde
       <br />

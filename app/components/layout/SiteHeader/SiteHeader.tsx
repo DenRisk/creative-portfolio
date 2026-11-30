@@ -88,13 +88,14 @@ export default function SiteHeader() {
           {contact.cvUrl && (
             <span className="hidden lg:block">
               <ButtonLink
-                href={contact.cvUrl}
+                href={withBasePath(contact.cvUrl)}
                 download
                 variant="outline"
                 icon="download"
+                iconFirst
                 className="!min-h-11"
               >
-                Lebenslauf
+                Lebenslauf<span className="hidden xl:inline"> herunterladen</span>
               </ButtonLink>
             </span>
           )}
@@ -174,8 +175,15 @@ export default function SiteHeader() {
             ))}
           </div>
           {contact.cvUrl && (
-            <ButtonLink href={contact.cvUrl} download tone="dark" variant="outline" icon="download">
-              Lebenslauf
+            <ButtonLink
+              href={withBasePath(contact.cvUrl)}
+              download
+              tone="dark"
+              variant="outline"
+              icon="download"
+              iconFirst
+            >
+              Lebenslauf herunterladen
             </ButtonLink>
           )}
         </div>
