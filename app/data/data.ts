@@ -364,8 +364,7 @@ export const contact: Contact = {
       url: 'https://linkedin.com/in/denis-niklas-risken-692b84214',
     },
   ],
-  /** Web copy of the CV without the phone number (the original stays offline). */
-  cvUrl: '/lebenslauf-denis-risken.pdf',
+  cvUrl: null,
 }
 
 export const legalInformationNav = {
